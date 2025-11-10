@@ -1,0 +1,25 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: root
+  password: 
+  host: 127.0.0.1
+  port: 3306
+  ssl: false 
+
+  reconnect: false
+
+development:
+  <<: *default
+  database: skillbox_2_0_development
+
+test:
+  <<: *default
+  database: skillbox_2_0_test 
+
+production:
+  <<: *default
+  database: skillbox_2_0_production
+
+  
